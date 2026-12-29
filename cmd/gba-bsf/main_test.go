@@ -85,7 +85,7 @@ func TestRun(t *testing.T) {
 	text := string(b)
 	for _, x := range [][2]string{
 		{"0.0.0.0:80", "127.0.0.1:0"}, {"127.0.0.1:8086", "127.0.0.1:0"}, {"192.0.2.0/24", "127.0.0.0/8"}, {"192.0.2.35:3868", ln.Addr().String()},
-		{"/var/log/vectorcore/bsf.log", filepath.Join(dir, "log", "bsf.log")},
+		{"/var/log/vectorcore/gba-bsf.log", filepath.Join(dir, "log", "bsf.log")},
 		{`    - {name: dra02, fqdn: dra02.epc.example.net, address: "192.0.2.36:3868", transport: tcp}` + "\n", ""},
 	} {
 		if !strings.Contains(text, x[0]) {
@@ -167,7 +167,7 @@ func TestRun(t *testing.T) {
 		len(st.Diameter) != 1 || st.Diameter[0].State != "OPEN" {
 		t.Errorf("status %+v %v", st, err)
 	}
-	for _, m := range []string{`bsf_bootstrap_total{result="ok"} 1`, `bsf_zn_total{result="ok"} 1`, `bsf_diameter_peer_up{peer="dra01"} 1`, "bsf_sessions 1"} {
+	for _, m := range []string{`gba_bsf_bootstrap_total{result="ok"} 1`, `gba_bsf_zn_total{result="ok"} 1`, `gba_bsf_diameter_peer_up{peer="dra01"} 1`, "gba_bsf_sessions 1"} {
 		if x := get(t, api+"/metrics"); !strings.Contains(x, m+"\n") {
 			t.Errorf("no %s in\n%s", m, x)
 		}

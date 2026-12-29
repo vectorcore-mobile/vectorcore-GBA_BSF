@@ -1,10 +1,10 @@
-# VectorCore BSF configuration. Values here are examples; replace them.
+# VectorCore GBA BSF configuration. Values here are examples; replace them.
 # Unless it says "read at start only", a setting is put in use when the file is
 # saved through the API or re-read (SIGHUP).
 
 log:                       # file and recent: read at start only
   level: info              # debug, info, warn, error
-  file: /var/log/vectorcore/bsf.log   # "" for none
+  file: /var/log/vectorcore/gba-bsf.log   # "" for none
   recent: 200              # records kept in memory for the API, 1-1000
 
 shutdown_timeout: 5s       # read at start only

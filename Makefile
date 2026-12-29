@@ -7,7 +7,7 @@ FUZZTIME ?= 30s
 
 build:
 	mkdir -p bin
-	go build -ldflags "$(LDFLAGS)" -o bin/bsf ./cmd/bsf
+	go build -ldflags "$(LDFLAGS)" -o bin/gba-bsf ./cmd/gba-bsf
 
 test:
 	@test -z "$$(gofmt -l api cmd internal)" || (gofmt -l api cmd internal; exit 1)

@@ -137,32 +137,32 @@ func (p BSF) Register(a huma.API) {
 func (p BSF) Metrics(w io.Writer) {
 	s := p.status()
 	head := func(name, kind, help string) { fmt.Fprintf(w, "# HELP %s %s\n# TYPE %s %s\n", name, help, name, kind) }
-	head("bsf_sessions", "gauge", "Phones logged in.")
-	fmt.Fprintf(w, "bsf_sessions %d\n", s.Ub.Sessions)
-	head("bsf_open_challenges", "gauge", "Challenges not answered yet.")
-	fmt.Fprintf(w, "bsf_open_challenges %d\n", s.Ub.Open)
+	head("gba_bsf_sessions", "gauge", "Phones logged in.")
+	fmt.Fprintf(w, "gba_bsf_sessions %d\n", s.Ub.Sessions)
+	head("gba_bsf_open_challenges", "gauge", "Challenges not answered yet.")
+	fmt.Fprintf(w, "gba_bsf_open_challenges %d\n", s.Ub.Open)
 	type kv struct {
 		k string
 		v uint64
 	}
 	u := s.Ub
-	head("bsf_bootstrap_total", "counter", "Requests of phones (Ub), by result.")
+	head("gba_bsf_bootstrap_total", "counter", "Requests of phones (Ub), by result.")
 	for _, e := range []kv{{"challenge", u.Challenges}, {"resync", u.Resyncs}, {"ok", u.Bootstrapped}, {"bad_response", u.BadResponse},
 		{"bad_request", u.BadRequest}, {"forbidden", u.Forbidden}, {"limited", u.Limited}, {"user_unknown", u.UserUnknown}, {"hss_error", u.HSSFailed}} {
-		fmt.Fprintf(w, "bsf_bootstrap_total{result=%q} %d\n", e.k, e.v)
+		fmt.Fprintf(w, "gba_bsf_bootstrap_total{result=%q} %d\n", e.k, e.v)
 	}
-	head("bsf_unreadable_user_settings_total", "counter", "User security settings from the HSS that could not be read.")
-	fmt.Fprintf(w, "bsf_unreadable_user_settings_total %d\n", u.BadSettings)
-	head("bsf_zn_total", "counter", "Requests of application servers (Zn), by result.")
+	head("gba_bsf_unreadable_user_settings_total", "counter", "User security settings from the HSS that could not be read.")
+	fmt.Fprintf(w, "gba_bsf_unreadable_user_settings_total %d\n", u.BadSettings)
+	head("gba_bsf_zn_total", "counter", "Requests of application servers (Zn), by result.")
 	for _, e := range []kv{{"ok", s.Zn.KeysGiven}, {"naf_not_authorized", s.Zn.NAFRefused}, {"btid_invalid", s.Zn.BTIDUnknown}, {"bad_request", s.Zn.BadRequest}} {
-		fmt.Fprintf(w, "bsf_zn_total{result=%q} %d\n", e.k, e.v)
+		fmt.Fprintf(w, "gba_bsf_zn_total{result=%q} %d\n", e.k, e.v)
 	}
-	head("bsf_diameter_peer_up", "gauge", "1 while the Diameter connection is open.")
+	head("gba_bsf_diameter_peer_up", "gauge", "1 while the Diameter connection is open.")
 	for _, d := range s.Diameter {
 		up := 0
 		if d.State == diameter.StateOpen.String() {
 			up = 1
 		}
-		fmt.Fprintf(w, "bsf_diameter_peer_up{peer=%q} %d\n", d.Name, up)
+		fmt.Fprintf(w, "gba_bsf_diameter_peer_up{peer=%q} %d\n", d.Name, up)
 	}
 }

@@ -1,4 +1,4 @@
-// Command bsf runs the bootstrapping server function.
+// Command gba-bsf runs the bootstrapping server function.
 //
 // ref: vectorcore-TAS cmd/tas/main.go (same flags and start-up order).
 package main
@@ -39,13 +39,13 @@ func main() {
 	showVersion := flag.Bool("v", false, "print the version and exit")
 	flag.Parse()
 	if *showVersion {
-		fmt.Printf("bsf %s (built %s)\n", version, buildDate)
+		fmt.Printf("gba-bsf %s (built %s)\n", version, buildDate)
 		return
 	}
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 	if err := run(ctx, *path, *debug, nil); err != nil {
-		fmt.Fprintln(os.Stderr, "bsf:", err)
+		fmt.Fprintln(os.Stderr, "gba-bsf:", err)
 		os.Exit(1)
 	}
 }
@@ -133,7 +133,7 @@ func run(ctx context.Context, path string, debug bool, started func(ub, api stri
 	}
 	role := api.BSF{Version: version, BuildDate: buildDate, StartedAt: time.Now(), UbListen: ln.Addr().String(), Server: server,
 		Diameter: pool, Logs: recent, Settings: settings}
-	h, _ := mgmt.New(mgmt.Options{Title: "VectorCore BSF", Version: version, Metrics: role.Metrics, Register: role.Register})
+	h, _ := mgmt.New(mgmt.Options{Title: "VectorCore GBA BSF", Version: version, Metrics: role.Metrics, Register: role.Register})
 	srv, err := mgmt.Start(cfg.API.Listen, h, cfg.API.Limits(), log)
 	if err != nil {
 		_ = ln.Close()

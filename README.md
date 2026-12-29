@@ -1,4 +1,4 @@
-# vectorcore-bsf
+# vectorcore-GBA_BSF
 
 > [!WARNING]
 > **Early.** Built and tested against stand-ins (2026-12-24); no login with a real phone and
@@ -9,6 +9,9 @@ phones in with their SIM and gives application servers a key for each phone, so 
 who is asking. Its first use is XCAP: the phones' own call settings in
 [vectorcore-TAS](https://github.com/vectorcore-mobile/vectorcore-TAS). Any server and any HSS
 that follow the standard can use it.
+
+This is the BSF of the Generic Bootstrapping Architecture (GBA). It is not the 5G core's Binding
+Support Function, which is also called BSF; hence the name `gba-bsf`.
 
 ## Credits
 
@@ -56,7 +59,7 @@ their names; nobody else gets any.
 
 ```
 make build
-bin/bsf -c /opt/vectorcore/etc/bsf.yaml -d    # -d logs to the console too
+bin/gba-bsf -c /opt/vectorcore/etc/gba-bsf.yaml -d    # -d logs to the console too
 ```
 
 Port 80 needs root or `CAP_NET_BIND_SERVICE`. The API is at `api.listen`: `/api/v1/status`,

@@ -85,7 +85,7 @@ func TestRun(t *testing.T) {
 	text := string(b)
 	for _, x := range [][2]string{
 		{"0.0.0.0:80", "127.0.0.1:0"}, {"127.0.0.1:8086", "127.0.0.1:0"}, {"192.0.2.0/24", "127.0.0.0/8"}, {"192.0.2.35:3868", ln.Addr().String()},
-		{"/var/log/vectorcore/bsf.log", filepath.Join(dir, "log", "bsf.log")},
+		{"/var/log/vectorcore/gba-bsf.log", filepath.Join(dir, "log", "bsf.log")},
 		{`    - {name: dra02, fqdn: dra02.epc.example.net, address: "192.0.2.36:3868", transport: tcp}` + "\n", ""},
 	} {
 		if !strings.Contains(text, x[0]) {

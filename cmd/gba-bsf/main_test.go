@@ -167,7 +167,7 @@ func TestRun(t *testing.T) {
 		len(st.Diameter) != 1 || st.Diameter[0].State != "OPEN" {
 		t.Errorf("status %+v %v", st, err)
 	}
-	for _, m := range []string{`bsf_bootstrap_total{result="ok"} 1`, `bsf_zn_total{result="ok"} 1`, `bsf_diameter_peer_up{peer="dra01"} 1`, "bsf_sessions 1"} {
+	for _, m := range []string{`gba_bsf_bootstrap_total{result="ok"} 1`, `gba_bsf_zn_total{result="ok"} 1`, `gba_bsf_diameter_peer_up{peer="dra01"} 1`, "gba_bsf_sessions 1"} {
 		if x := get(t, api+"/metrics"); !strings.Contains(x, m+"\n") {
 			t.Errorf("no %s in\n%s", m, x)
 		}
